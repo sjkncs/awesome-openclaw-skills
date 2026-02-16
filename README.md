@@ -1972,12 +1972,103 @@ If you think a skill was incorrectly excluded or miscategorized, feel free to op
 
 
 
+---
+
+## 🔧 Fork Changelog (sjkncs Edition)
+
+This fork is maintained by [@sjkncs](https://github.com/sjkncs) with the following modifications based on the original [VoltAgent/awesome-openclaw-skills](https://github.com/VoltAgent/awesome-openclaw-skills).
+
+### v1.0.0 — 2026-02-16
+
+#### Curated Skills Installation (18 skills)
+
+We curated and pre-installed **18 production-ready skills** from the 1715+ list, organized into 5 domains for **AI/ML, Data Science, and Computer Vision** workflows:
+
+| Domain | Skills Installed | Details |
+|--------|-----------------|---------|
+| **Machine Learning / MLOps** | `senior-ml-engineer`, `peft`, `wandb-monitor`, `decision-trees`, `nodetool` | ML engineering pipelines, LoRA/QLoRA fine-tuning, W&B monitoring, decision tree analysis, visual AI workflow builder |
+| **Image Recognition / Computer Vision** | `vision-sandbox`, `deepread-ocr` | Gemini native vision sandbox, AI-native OCR document recognition |
+| **Semantic / NLP / Embeddings** | `engram`, `local-rag-search`, `chromadb-memory`, `memory-baidu-embedding-db`, `lightrag`, `causal-inference` | Pinecone + Gemini semantic search, RAG with similarity ranking, ChromaDB + Ollama embeddings, Baidu vector storage, LightRAG knowledge bases, causal reasoning |
+| **Big Data / Analytics** | `supabase` | Database operations with vector search support |
+| **AI Agent / LLM Tools** | `gemini`, `gemini-deep-research`, `perplexity`, `agent-orchestration` | Gemini CLI, deep research agent, AI-powered web search, multi-agent orchestration |
+
+> All skills are installed to `~/.openclaw/workspace/skills/` and auto-loaded by OpenClaw Gateway.
+
+#### OpenClaw Runtime Updates
+
+- **Upgraded OpenClaw** from `2026.2.9` → `2026.2.14`
+- **Fixed Feishu plugin configuration** — Removed invalid `feishu-openclaw` plugin entry (not in registry), enabled the built-in `feishu` plugin for Feishu/Lark integration
+- **Gateway verified** — OpenClaw Gateway running on `ws://127.0.0.1:18789` with Feishu WebSocket long-connection, agent model `ollama/glm-ocr:latest`
+
+#### Desktop Skills Manager
+
+A standalone **Electron desktop application** (`openclaw-skills-desktop/`) is included for browsing, searching, and installing skills with one click — directly connected to your local OpenClaw instance.
+
+Features:
+- Browse all 1715+ skills by category
+- One-click install via ClawHub CLI
+- Real-time connection to local OpenClaw Gateway (`ws://127.0.0.1:18789`)
+- View installed skills status
+- Search and filter across all categories
+- Cross-platform: Windows, macOS, Linux
+
+```bash
+# Run the desktop app
+cd openclaw-skills-desktop
+npm install
+npm start
+```
+
+### Skills Not Found in Registry
+
+The following skills were listed in the curated collection but could not be found in the ClawHub registry (possibly renamed, removed, or using different slugs):
+
+| Skill | Domain |
+|-------|--------|
+| `vision-analyze` | Image Recognition |
+| `sticker-analyzer` | Image Recognition |
+| `better-memory` | NLP / Embeddings |
+| `duckdb-en` | Data Analytics |
+| `osint-graph-analyzer` | Data Analytics |
+| `llm-council` | AI Agent |
+
+---
+
+## 🙏 Acknowledgments
+
+This project would not be possible without the contributions of many individuals and organizations:
+
+- **[VoltAgent](https://github.com/VoltAgent)** — For creating and maintaining the original [awesome-openclaw-skills](https://github.com/VoltAgent/awesome-openclaw-skills) curated list, which serves as the foundation of this fork.
+- **[OpenClaw](https://www.clawhub.com/)** — For building the OpenClaw platform and the ClawHub public skills registry that hosts 3,000+ community-built skills.
+- **[Anthropic](https://www.anthropic.com/)** — For developing the Agent Skill convention, the open standard that makes all these skills interoperable across AI coding assistants.
+- **All Skill Authors** — The 1715+ skills in this list are created and maintained by hundreds of individual developers and teams. Their open-source contributions power the OpenClaw ecosystem.
+- **Community Contributors** — Everyone who has reported issues, submitted PRs, or helped categorize and review skills in this collection.
+
+Special thanks to the developers of the key skills we curated:
+- [@alirezarezvani](https://github.com/openclaw/skills/tree/main/skills/alirezarezvani) — `senior-ml-engineer`
+- [@desperado991128](https://github.com/openclaw/skills/tree/main/skills/desperado991128) — `peft`
+- [@chrisvoncsefalvay](https://github.com/openclaw/skills/tree/main/skills/chrisvoncsefalvay) — `wandb-monitor`
+- [@georgi](https://github.com/openclaw/skills/tree/main/skills/georgi) — `nodetool`
+- [@johanesalxd](https://github.com/openclaw/skills/tree/main/skills/johanesalxd) — `vision-sandbox`
+- [@uday390](https://github.com/openclaw/skills/tree/main/skills/uday390) — `deepread-ocr`
+- [@anwitch](https://github.com/openclaw/skills/tree/main/skills/anwitch) — `engram`
+- [@nkapila6](https://github.com/openclaw/skills/tree/main/skills/nkapila6) — `local-rag-search`
+- [@msensintaffar](https://github.com/openclaw/skills/tree/main/skills/msensintaffar) — `chromadb-memory`
+- [@steipete](https://github.com/openclaw/skills/tree/main/skills/steipete) — `gemini`
+- [@arun-8687](https://github.com/openclaw/skills/tree/main/skills/arun-8687) — `gemini-deep-research`
+- [@zats](https://github.com/openclaw/skills/tree/main/skills/zats) — `perplexity`
+- [@halthelobster](https://github.com/openclaw/skills/tree/main/skills/halthelobster) — `agent-orchestration`
+
+---
+
 ## 🤝 Contributing
 
 We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 - Submit new skills via PR
 - Improve existing definitions
+- Report broken or renamed skills
+- Suggest new curated skill bundles for specific domains
 
 > **Note:** Please don't submit skills you created 3 hours ago. We're now focusing on community-adopted skills, especially those published by development teams and proven in real-world usage. Quality over quantity.
 

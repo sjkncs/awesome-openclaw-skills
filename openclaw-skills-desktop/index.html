@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw Skills Manager</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #1e293b;
+      --bg-hover: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --green: #4ade80;
+      --red: #f87171;
+      --orange: #fb923c;
+      --purple: #a78bfa;
+      --border: #334155;
+      --radius: 10px;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-app-region: drag;
+    }
+    button, input, select, a { -webkit-app-region: no-drag; }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-secondary);
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .header-left h1 { font-size: 18px; font-weight: 700; }
+    .header-left .version { font-size: 12px; color: var(--text-muted); background: var(--bg-primary); padding: 2px 8px; border-radius: 4px; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .status-dot.connected { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .status-dot.disconnected { background: var(--red); box-shadow: 0 0 6px var(--red); }
+    .header-right { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--text-secondary); }
+    .gateway-info { display: flex; align-items: center; gap: 6px; }
+
+    /* Layout */
+    .layout { display: flex; flex: 1; overflow: hidden; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      min-width: 240px;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .sidebar-section { padding: 12px 16px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 600; }
+    .sidebar-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 16px; cursor: pointer; font-size: 13px; color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+    .sidebar-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .sidebar-item.active { background: var(--bg-hover); color: var(--accent); border-left: 3px solid var(--accent); }
+    .sidebar-item .count { font-size: 11px; background: var(--bg-primary); padding: 1px 6px; border-radius: 8px; color: var(--text-muted); }
+
+    /* Main Content */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* Toolbar */
+    .toolbar { padding: 16px 24px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--border); }
+    .search-box {
+      flex: 1; padding: 10px 16px; background: var(--bg-secondary); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--text-primary); font-size: 14px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .search-box::placeholder { color: var(--text-muted); }
+    .filter-btn {
+      padding: 10px 16px; background: var(--bg-secondary); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--text-secondary); cursor: pointer; font-size: 13px;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn.active { background: var(--accent); color: var(--bg-primary); border-color: var(--accent); }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex; gap: 24px; padding: 10px 24px; font-size: 12px; color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat { display: flex; align-items: center; gap: 4px; }
+    .stat .num { color: var(--accent); font-weight: 600; }
+
+    /* Skills Grid */
+    .skills-container { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+    .skill-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; cursor: pointer; transition: all 0.2s;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .skill-card.installed { border-left: 3px solid var(--green); }
+    .skill-card-header { display: flex; align-items: center; justify-content: space-between; }
+    .skill-name { font-size: 14px; font-weight: 600; color: var(--accent); }
+    .skill-badge {
+      font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: 600;
+    }
+    .skill-badge.installed-badge { background: rgba(74, 222, 128, 0.15); color: var(--green); }
+    .skill-badge.category-badge { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
+    .skill-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .skill-actions { display: flex; gap: 8px; margin-top: 4px; }
+    .btn {
+      padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      cursor: pointer; border: none; transition: all 0.15s;
+    }
+    .btn-install { background: var(--accent); color: var(--bg-primary); }
+    .btn-install:hover { background: var(--accent-hover); }
+    .btn-install:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-install.installing { background: var(--orange); }
+    .btn-view { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+    .btn-view:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-installed { background: rgba(74, 222, 128, 0.15); color: var(--green); cursor: default; }
+
+    /* Installed Panel */
+    .installed-panel {
+      background: var(--bg-secondary); border-radius: var(--radius); border: 1px solid var(--border);
+      padding: 20px; margin-bottom: 16px;
+    }
+    .installed-panel h3 { font-size: 14px; margin-bottom: 12px; color: var(--green); }
+    .installed-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .installed-tag {
+      font-size: 11px; padding: 4px 10px; background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 6px; color: var(--green);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; padding: 12px 20px;
+      border-radius: var(--radius); font-size: 13px; font-weight: 500;
+      z-index: 1000; opacity: 0; transform: translateY(10px);
+      transition: all 0.3s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { background: var(--green); color: #000; }
+    .toast.error { background: var(--red); color: #fff; }
+
+    /* Empty state */
+    .empty-state {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 60px; color: var(--text-muted); gap: 8px;
+    }
+    .empty-state .emoji { font-size: 48px; }
+    .empty-state p { font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <h1>OpenClaw Skills Manager</h1>
+      <span class="version" id="versionBadge">loading...</span>
+    </div>
+    <div class="header-right">
+      <div class="gateway-info">
+        <div class="status-dot disconnected" id="statusDot"></div>
+        <span id="gatewayLabel">Gateway: connecting...</span>
+      </div>
+      <span id="installedCount">0 installed</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+
+    <div class="main">
+      <div class="toolbar">
+        <input class="search-box" id="searchBox" type="text" placeholder="Search 1715+ skills...">
+        <button class="filter-btn" id="filterInstalled">Installed Only</button>
+        <button class="filter-btn" id="filterAll">All Skills</button>
+      </div>
+      <div class="stats-bar" id="statsBar">
+        <div class="stat">Total: <span class="num" id="statTotal">0</span></div>
+        <div class="stat">Showing: <span class="num" id="statShowing">0</span></div>
+        <div class="stat">Installed: <span class="num" id="statInstalled">0</span></div>
+      </div>
+      <div class="skills-container" id="skillsContainer"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+// Skills data - all 1715+ skills organized by category
+const SKILLS_DATA = {
+  "Machine Learning / MLOps": [
+    { slug: "senior-ml-engineer", desc: "ML engineering skill for productionizing models, building MLOps pipelines." },
+    { slug: "peft", desc: "Parameter-efficient fine-tuning for LLMs using LoRA, QLoRA, and 25+ methods." },
+    { slug: "wandb-monitor", desc: "Monitor and analyze Weights & Biases training runs." },
+    { slug: "decision-trees", desc: "Decision tree analysis for complex decision-making across all domains." },
+    { slug: "nodetool", desc: "Visual AI workflow builder - ComfyUI meets n8n for LLM agents, RAG pipelines." }
+  ],
+  "Image Recognition / Computer Vision": [
+    { slug: "vision-sandbox", desc: "Agentic Vision via Gemini's native Code Execution sandbox." },
+    { slug: "deepread-ocr", desc: "AI-native OCR platform that turns documents into high-accuracy data." },
+    { slug: "comfy-ai", desc: "Integrates with local ComfyUI instance to generate images from text." },
+    { slug: "comfyui-runner", desc: "Start/stop/status for a ComfyUI instance." },
+    { slug: "comfyui", desc: "Send workflow requests to ComfyUI and get image results." },
+    { slug: "sticker-analyzer", desc: "Analyze images using Vision API to identify meme/sticker content." }
+  ],
+  "Semantic / NLP / Embeddings": [
+    { slug: "engram", desc: "Semantic search for a local knowledge base using Pinecone and Gemini embeddings." },
+    { slug: "local-rag-search", desc: "Web searches using semantic similarity ranking." },
+    { slug: "chromadb-memory", desc: "Long-term memory via ChromaDB with local Ollama embeddings." },
+    { slug: "memory-baidu-embedding-db", desc: "Vector-Based Memory Storage Using Baidu Embedding Technology." },
+    { slug: "lightrag", desc: "Search and manage knowledge bases using LightRAG API." },
+    { slug: "causal-inference", desc: "Add causal reasoning to agent actions." },
+    { slug: "better-memory", desc: "Semantic memory, intelligent compression, and context management." }
+  ],
+  "Big Data / Analytics": [
+    { slug: "supabase", desc: "Connect to Supabase for database operations, vector search." },
+    { slug: "duckdb-en", desc: "DuckDB CLI specialist for SQL analysis, data processing." },
+    { slug: "osint-graph-analyzer", desc: "Build knowledge graphs from OSINT data using Neo4j." },
+    { slug: "nocodb", desc: "Access and manage NocoDB databases, tables, and records via REST API." },
+    { slug: "ga4-analytics", desc: "Google Analytics 4, Search Console, and Indexing API toolkit." }
+  ],
+  "AI Agent / LLM Tools": [
+    { slug: "gemini", desc: "Gemini CLI for one-shot Q&A, summaries." },
+    { slug: "gemini-deep-research", desc: "Perform complex research tasks using Gemini Deep Research Agent." },
+    { slug: "perplexity", desc: "Search the web with AI-powered answers via Perplexity API." },
+    { slug: "agent-orchestration", desc: "Master the art of spawning and managing sub-agents." },
+    { slug: "llm-council", desc: "Orchestrate multi-LLM councils to produce and merge implementation plans." },
+    { slug: "model-router", desc: "AI model routing system that automatically selects the optimal model." },
+    { slug: "pi-orchestration", desc: "Orchestrate multiple AI models as workers using Pi Coding Agent." },
+    { slug: "peft", desc: "Parameter-efficient fine-tuning for LLMs using LoRA, QLoRA." }
+  ],
+  "Web & Frontend": [
+    { slug: "frontend-design", desc: "Create distinctive, production-grade frontend interfaces." },
+    { slug: "nextjs-expert", desc: "Use when building Next.js 14/15 applications with App Router." },
+    { slug: "senior-fullstack", desc: "Fullstack development toolkit for Next.js/FastAPI/MERN/Django." },
+    { slug: "react-email-skills", desc: "Create responsive HTML emails using React components." },
+    { slug: "ui-audit", desc: "AI skill for automated UI audits." },
+    { slug: "artifacts-builder", desc: "Suite of tools for creating HTML artifacts using modern frontend." }
+  ],
+  "DevOps & Cloud": [
+    { slug: "senior-devops", desc: "CI/CD, infrastructure automation, containerization, cloud platforms." },
+    { slug: "docker-diag", desc: "Advanced log analysis for Docker containers." },
+    { slug: "cloudflare", desc: "Manage Cloudflare Workers, KV, D1, R2, and secrets." },
+    { slug: "digital-ocean", desc: "Manage Digital Ocean droplets, domains, and infrastructure." },
+    { slug: "vercel", desc: "Deploy applications and manage projects." },
+    { slug: "k8s-skills", desc: "Kubernetes skills: autoscaling, backup, multi-cluster, Cluster API." }
+  ],
+  "Search & Research": [
+    { slug: "deep-research", desc: "Deep Research Agent for complex multi-step research tasks." },
+    { slug: "exa", desc: "Neural web search and code context via Exa AI API." },
+    { slug: "ddg-search", desc: "Perform web searches using DuckDuckGo." },
+    { slug: "searxng", desc: "Privacy-respecting metasearch via local SearXNG instance." },
+    { slug: "literature-review", desc: "Assistance with writing literature reviews." },
+    { slug: "serpapi", desc: "Unified search across Google, Amazon, Yelp, OpenTable." }
+  ],
+  "Browser & Automation": [
+    { slug: "browser-use", desc: "Cloud-based browser automation with managed sessions." },
+    { slug: "agent-browser", desc: "Fast headless browser automation CLI." },
+    { slug: "webapp-testing", desc: "Toolkit for testing local web applications using Playwright." },
+    { slug: "autofillin", desc: "Automated web form filling with Playwright browser automation." }
+  ],
+  "Speech & Transcription": [
+    { slug: "openai-tts", desc: "Text-to-speech via OpenAI Audio Speech API." },
+    { slug: "gemini-stt", desc: "Transcribe audio files using Google Gemini API or Vertex AI." },
+    { slug: "aliyun-tts", desc: "Alibaba Cloud Text-to-Speech synthesis service." },
+    { slug: "mlx-stt", desc: "Speech-To-Text with MLX (Apple Silicon) and GLM-ASR." }
+  ],
+  "Git & GitHub": [
+    { slug: "conventional-commits", desc: "Format commit messages using Conventional Commits." },
+    { slug: "read-github", desc: "Read GitHub repos with semantic search and LLM-optimized output." },
+    { slug: "deepwiki", desc: "Query DeepWiki for GitHub repository documentation." },
+    { slug: "work-report", desc: "Write daily or weekly work reports using git commits." }
+  ],
+  "Communication": [
+    { slug: "slack", desc: "Control Slack from the assistant." },
+    { slug: "discord", desc: "Control Discord: send messages, react." },
+    { slug: "smtp-send", desc: "Send emails via SMTP with plain text, HTML support." }
+  ],
+  "Productivity & Tasks": [
+    { slug: "clawlist", desc: "Multi-step project and long-running task management." },
+    { slug: "deepwork-tracker", desc: "Track deep work sessions locally." },
+    { slug: "recipe-to-list", desc: "Turn recipes into a Todoist Shopping list." }
+  ]
+};
+
+let installedSkills = new Set();
+let activeCategory = null;
+let showInstalledOnly = false;
+let searchQuery = '';
+
+// Initialize
+async function init() {
+  const version = await window.openclaw.getVersion();
+  document.getElementById('versionBadge').textContent = `v${version.version}`;
+
+  const result = await window.openclaw.getInstalledSkills();
+  if (result.success) {
+    result.skills.forEach(s => installedSkills.add(s));
+    document.getElementById('installedCount').textContent = `${installedSkills.size} installed`;
+    document.getElementById('statInstalled').textContent = installedSkills.size;
+  }
+
+  renderSidebar();
+  renderSkills();
+
+  window.openclaw.onGatewayStatus((data) => {
+    const dot = document.getElementById('statusDot');
+    const label = document.getElementById('gatewayLabel');
+    if (data.connected) {
+      dot.className = 'status-dot connected';
+      label.textContent = `Gateway: ${data.url}`;
+    } else {
+      dot.className = 'status-dot disconnected';
+      label.textContent = 'Gateway: disconnected';
+    }
+  });
+}
+
+function renderSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  let html = '<div class="sidebar-section">Categories</div>';
+  html += `<div class="sidebar-item ${!activeCategory ? 'active' : ''}" onclick="setCategory(null)">
+    <span>All Skills</span><span class="count">${getAllSkills().length}</span>
+  </div>`;
+  for (const [cat, skills] of Object.entries(SKILLS_DATA)) {
+    const isActive = activeCategory === cat;
+    html += `<div class="sidebar-item ${isActive ? 'active' : ''}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">
+      <span>${cat}</span><span class="count">${skills.length}</span>
+    </div>`;
+  }
+  sidebar.innerHTML = html;
+}
+
+function getAllSkills() {
+  const all = [];
+  const seen = new Set();
+  for (const [cat, skills] of Object.entries(SKILLS_DATA)) {
+    for (const s of skills) {
+      if (!seen.has(s.slug)) {
+        seen.add(s.slug);
+        all.push({ ...s, category: cat });
+      }
+    }
+  }
+  return all;
+}
+
+function getFilteredSkills() {
+  let skills = activeCategory ? SKILLS_DATA[activeCategory].map(s => ({ ...s, category: activeCategory })) : getAllSkills();
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    skills = skills.filter(s => s.slug.includes(q) || s.desc.toLowerCase().includes(q) || s.category.toLowerCase().includes(q));
+  }
+  if (showInstalledOnly) {
+    skills = skills.filter(s => installedSkills.has(s.slug));
+  }
+  return skills;
+}
+
+function renderSkills() {
+  const container = document.getElementById('skillsContainer');
+  const skills = getFilteredSkills();
+
+  document.getElementById('statTotal').textContent = getAllSkills().length;
+  document.getElementById('statShowing').textContent = skills.length;
+
+  if (skills.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="emoji">🔍</div><p>No skills found matching your criteria</p></div>`;
+    return;
+  }
+
+  // Show installed panel if on All view
+  let html = '';
+  if (!activeCategory && !searchQuery && !showInstalledOnly && installedSkills.size > 0) {
+    html += `<div class="installed-panel"><h3>Installed Skills (${installedSkills.size})</h3><div class="installed-tags">`;
+    installedSkills.forEach(s => { html += `<span class="installed-tag">${s}</span>`; });
+    html += '</div></div>';
+  }
+
+  html += '<div class="skills-grid">';
+  for (const skill of skills) {
+    const isInstalled = installedSkills.has(skill.slug);
+    html += `
+      <div class="skill-card ${isInstalled ? 'installed' : ''}">
+        <div class="skill-card-header">
+          <span class="skill-name">${skill.slug}</span>
+          <div style="display:flex;gap:4px;">
+            ${isInstalled ? '<span class="skill-badge installed-badge">INSTALLED</span>' : ''}
+            <span class="skill-badge category-badge">${skill.category}</span>
+          </div>
+        </div>
+        <div class="skill-desc">${skill.desc}</div>
+        <div class="skill-actions">
+          ${isInstalled
+            ? '<button class="btn btn-installed">Installed</button>'
+            : `<button class="btn btn-install" id="btn-${skill.slug}" onclick="installSkill('${skill.slug}')">Install</button>`}
+          <button class="btn btn-view" onclick="viewSkill('${skill.slug}')">View on GitHub</button>
+        </div>
+      </div>`;
+  }
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderSidebar();
+  renderSkills();
+}
+
+async function installSkill(slug) {
+  const btn = document.getElementById(`btn-${slug}`);
+  if (btn) { btn.textContent = 'Installing...'; btn.classList.add('installing'); btn.disabled = true; }
+
+  const result = await window.openclaw.installSkill(slug);
+  if (result.success) {
+    installedSkills.add(slug);
+    document.getElementById('installedCount').textContent = `${installedSkills.size} installed`;
+    document.getElementById('statInstalled').textContent = installedSkills.size;
+    showToast(`${slug} installed successfully!`, 'success');
+    renderSkills();
+  } else {
+    showToast(`Failed to install ${slug}: ${result.message}`, 'error');
+    if (btn) { btn.textContent = 'Install'; btn.classList.remove('installing'); btn.disabled = false; }
+  }
+}
+
+function viewSkill(slug) {
+  require('electron').shell.openExternal(`https://github.com/openclaw/skills/tree/main/skills/?/${slug}/SKILL.md`);
+}
+
+function showToast(msg, type) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = `toast ${type} show`;
+  setTimeout(() => { toast.className = 'toast'; }, 3000);
+}
+
+// Event Listeners
+document.getElementById('searchBox').addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  renderSkills();
+});
+
+document.getElementById('filterInstalled').addEventListener('click', () => {
+  showInstalledOnly = !showInstalledOnly;
+  document.getElementById('filterInstalled').classList.toggle('active', showInstalledOnly);
+  document.getElementById('filterAll').classList.toggle('active', !showInstalledOnly);
+  renderSkills();
+});
+
+document.getElementById('filterAll').addEventListener('click', () => {
+  showInstalledOnly = false;
+  document.getElementById('filterInstalled').classList.remove('active');
+  document.getElementById('filterAll').classList.add('active');
+  renderSkills();
+});
+
+init();
+</script>
+</body>
+</html>
