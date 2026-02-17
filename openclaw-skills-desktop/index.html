@@ -5,209 +5,420 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenClaw Skills Manager</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg-primary: #0f172a;
-      --bg-secondary: #1e293b;
-      --bg-card: #1e293b;
-      --bg-hover: #334155;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #38bdf8;
-      --accent-hover: #7dd3fc;
-      --green: #4ade80;
+      --bg-base: #0c0c14;
+      --bg-surface: #13131d;
+      --bg-elevated: #1a1a2e;
+      --bg-card: rgba(26, 26, 46, 0.7);
+      --bg-glass: rgba(255, 255, 255, 0.03);
+      --bg-glass-hover: rgba(255, 255, 255, 0.06);
+      --text-primary: #eeeef0;
+      --text-secondary: #8b8b9e;
+      --text-muted: #55556a;
+      --accent-1: #6c5ce7;
+      --accent-2: #a78bfa;
+      --accent-gradient: linear-gradient(135deg, #6c5ce7, #a78bfa);
+      --accent-glow: rgba(108, 92, 231, 0.3);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
       --red: #f87171;
-      --orange: #fb923c;
-      --purple: #a78bfa;
-      --border: #334155;
-      --radius: 10px;
+      --red-soft: rgba(248, 113, 113, 0.12);
+      --orange: #fbbf24;
+      --orange-soft: rgba(251, 191, 36, 0.12);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.12);
+      --border: rgba(255, 255, 255, 0.06);
+      --border-active: rgba(108, 92, 231, 0.4);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.3);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.4);
+      --shadow-glow: 0 0 20px var(--accent-glow);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-base);
       color: var(--text-primary);
       height: 100vh;
       display: flex;
-      flex-direction: column;
       overflow: hidden;
       -webkit-app-region: drag;
+      -webkit-font-smoothing: antialiased;
     }
-    button, input, select, a { -webkit-app-region: no-drag; }
+    button, input, select, a, .sidebar-item, .skill-card, .filter-pill { -webkit-app-region: no-drag; }
 
-    /* Header */
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 24px;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-secondary);
-    }
-    .header-left { display: flex; align-items: center; gap: 12px; }
-    .header-left h1 { font-size: 18px; font-weight: 700; }
-    .header-left .version { font-size: 12px; color: var(--text-muted); background: var(--bg-primary); padding: 2px 8px; border-radius: 4px; }
-    .status-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .status-dot.connected { background: var(--green); box-shadow: 0 0 6px var(--green); }
-    .status-dot.disconnected { background: var(--red); box-shadow: 0 0 6px var(--red); }
-    .header-right { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--text-secondary); }
-    .gateway-info { display: flex; align-items: center; gap: 6px; }
-
-    /* Layout */
-    .layout { display: flex; flex: 1; overflow: hidden; }
-
-    /* Sidebar */
+    /* ========== Sidebar ========== */
     .sidebar {
-      width: 240px;
-      min-width: 240px;
-      background: var(--bg-secondary);
+      width: 260px;
+      min-width: 260px;
+      background: var(--bg-surface);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
+      overflow: hidden;
     }
-    .sidebar-section { padding: 12px 16px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 600; }
-    .sidebar-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 16px; cursor: pointer; font-size: 13px; color: var(--text-secondary);
-      transition: all 0.15s;
-    }
-    .sidebar-item:hover { background: var(--bg-hover); color: var(--text-primary); }
-    .sidebar-item.active { background: var(--bg-hover); color: var(--accent); border-left: 3px solid var(--accent); }
-    .sidebar-item .count { font-size: 11px; background: var(--bg-primary); padding: 1px 6px; border-radius: 8px; color: var(--text-muted); }
-
-    /* Main Content */
-    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-
-    /* Toolbar */
-    .toolbar { padding: 16px 24px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--border); }
-    .search-box {
-      flex: 1; padding: 10px 16px; background: var(--bg-secondary); border: 1px solid var(--border);
-      border-radius: var(--radius); color: var(--text-primary); font-size: 14px; outline: none;
-      transition: border-color 0.2s;
-    }
-    .search-box:focus { border-color: var(--accent); }
-    .search-box::placeholder { color: var(--text-muted); }
-    .filter-btn {
-      padding: 10px 16px; background: var(--bg-secondary); border: 1px solid var(--border);
-      border-radius: var(--radius); color: var(--text-secondary); cursor: pointer; font-size: 13px;
-      transition: all 0.15s;
-    }
-    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .filter-btn.active { background: var(--accent); color: var(--bg-primary); border-color: var(--accent); }
-
-    /* Stats bar */
-    .stats-bar {
-      display: flex; gap: 24px; padding: 10px 24px; font-size: 12px; color: var(--text-muted);
+    .sidebar-brand {
+      padding: 20px 20px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
       border-bottom: 1px solid var(--border);
     }
-    .stat { display: flex; align-items: center; gap: 4px; }
-    .stat .num { color: var(--accent); font-weight: 600; }
+    .sidebar-logo {
+      width: 40px; height: 40px;
+      background: var(--accent-gradient);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: var(--shadow-glow);
+    }
+    .sidebar-brand-text h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+    .sidebar-brand-text .version-tag {
+      font-size: 10px; color: var(--accent-2); background: rgba(167,139,250,0.12);
+      padding: 2px 8px; border-radius: var(--radius-full); font-weight: 600; margin-top: 2px; display: inline-block;
+    }
 
-    /* Skills Grid */
-    .skills-container { flex: 1; overflow-y: auto; padding: 16px 24px; }
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
-    .skill-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px; cursor: pointer; transition: all 0.2s;
-      display: flex; flex-direction: column; gap: 8px;
+    .sidebar-status {
+      margin: 12px 16px; padding: 10px 14px;
+      background: var(--bg-glass); border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; gap: 10px; font-size: 12px;
     }
-    .skill-card:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-    .skill-card.installed { border-left: 3px solid var(--green); }
-    .skill-card-header { display: flex; align-items: center; justify-content: space-between; }
-    .skill-name { font-size: 14px; font-weight: 600; color: var(--accent); }
-    .skill-badge {
-      font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: 600;
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+      position: relative;
     }
-    .skill-badge.installed-badge { background: rgba(74, 222, 128, 0.15); color: var(--green); }
-    .skill-badge.category-badge { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
-    .skill-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .skill-actions { display: flex; gap: 8px; margin-top: 4px; }
-    .btn {
-      padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600;
-      cursor: pointer; border: none; transition: all 0.15s;
+    .pulse-dot::after {
+      content: ''; position: absolute; inset: -3px;
+      border-radius: 50%; animation: pulse 2s ease-in-out infinite;
     }
-    .btn-install { background: var(--accent); color: var(--bg-primary); }
-    .btn-install:hover { background: var(--accent-hover); }
-    .btn-install:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-install.installing { background: var(--orange); }
-    .btn-view { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
-    .btn-view:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-installed { background: rgba(74, 222, 128, 0.15); color: var(--green); cursor: default; }
+    .pulse-dot.online { background: var(--green); }
+    .pulse-dot.online::after { background: rgba(52,211,153,0.3); }
+    .pulse-dot.offline { background: var(--red); }
+    .pulse-dot.offline::after { background: rgba(248,113,113,0.3); }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0; transform: scale(1.8); } }
 
-    /* Installed Panel */
+    .sidebar-status-text { color: var(--text-secondary); line-height: 1.4; }
+    .sidebar-status-text .gw-label { color: var(--text-muted); font-size: 10px; }
+
+    .sidebar-nav {
+      flex: 1; overflow-y: auto; padding: 8px 0;
+    }
+    .sidebar-section-label {
+      padding: 16px 20px 6px; font-size: 10px; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--text-muted); font-weight: 700;
+    }
+    .sidebar-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 16px; margin: 1px 8px; cursor: pointer;
+      font-size: 13px; color: var(--text-secondary);
+      border-radius: var(--radius-sm); transition: var(--transition);
+      position: relative;
+    }
+    .sidebar-item:hover { background: var(--bg-glass-hover); color: var(--text-primary); }
+    .sidebar-item.active {
+      background: rgba(108,92,231,0.12); color: var(--accent-2);
+    }
+    .sidebar-item.active::before {
+      content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+      width: 3px; height: 18px; background: var(--accent-gradient); border-radius: 0 3px 3px 0;
+    }
+    .sidebar-icon {
+      width: 28px; height: 28px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+    .sidebar-item .item-count {
+      margin-left: auto; font-size: 11px; color: var(--text-muted);
+      background: var(--bg-glass); padding: 2px 8px; border-radius: var(--radius-full);
+      font-weight: 500;
+    }
+    .sidebar-item.active .item-count { background: rgba(108,92,231,0.15); color: var(--accent-2); }
+
+    .sidebar-footer {
+      padding: 16px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted);
+    }
+    .sidebar-footer .installed-badge {
+      background: var(--green-soft); color: var(--green); padding: 4px 10px;
+      border-radius: var(--radius-full); font-weight: 600; font-size: 11px;
+    }
+
+    /* ========== Main Area ========== */
+    .main {
+      flex: 1; display: flex; flex-direction: column; overflow: hidden;
+      background: var(--bg-base);
+    }
+
+    /* Top Bar */
+    .topbar {
+      padding: 16px 28px; display: flex; align-items: center; gap: 14px;
+      background: var(--bg-surface); border-bottom: 1px solid var(--border);
+    }
+    .search-wrapper {
+      flex: 1; position: relative;
+    }
+    .search-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); font-size: 14px; pointer-events: none;
+    }
+    .search-input {
+      width: 100%; padding: 10px 16px 10px 40px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-full); color: var(--text-primary);
+      font-size: 13px; font-family: inherit; outline: none;
+      transition: var(--transition);
+    }
+    .search-input:focus { border-color: var(--accent-1); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .search-input::placeholder { color: var(--text-muted); }
+
+    .filter-pills { display: flex; gap: 6px; }
+    .filter-pill {
+      padding: 8px 16px; border-radius: var(--radius-full); font-size: 12px;
+      font-weight: 500; cursor: pointer; border: 1px solid var(--border);
+      background: transparent; color: var(--text-secondary);
+      transition: var(--transition); font-family: inherit;
+    }
+    .filter-pill:hover { border-color: var(--accent-1); color: var(--text-primary); }
+    .filter-pill.active {
+      background: var(--accent-gradient); color: #fff; border-color: transparent;
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: flex; gap: 20px; padding: 10px 28px; font-size: 12px;
+      color: var(--text-muted); border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+    .stats-strip .stat-item { display: flex; align-items: center; gap: 5px; }
+    .stats-strip .stat-val { color: var(--accent-2); font-weight: 600; }
+
+    /* Content */
+    .content-area {
+      flex: 1; overflow-y: auto; padding: 24px 28px;
+    }
+
+    /* Hero / Welcome Card */
+    .hero-card {
+      background: var(--accent-gradient);
+      border-radius: var(--radius-lg); padding: 28px 32px;
+      margin-bottom: 24px; position: relative; overflow: hidden;
+    }
+    .hero-card::before {
+      content: ''; position: absolute; top: -50%; right: -20%;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .hero-card::after {
+      content: ''; position: absolute; bottom: -30%; left: 40%;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .hero-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; position: relative; z-index: 1; color: #fff; }
+    .hero-card p { font-size: 13px; opacity: 0.85; line-height: 1.5; position: relative; z-index: 1; color: rgba(255,255,255,0.9); }
+    .hero-stats {
+      display: flex; gap: 28px; margin-top: 18px; position: relative; z-index: 1;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num { font-size: 22px; font-weight: 800; color: #fff; }
+    .hero-stat .label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+    /* Installed Tags Panel */
     .installed-panel {
-      background: var(--bg-secondary); border-radius: var(--radius); border: 1px solid var(--border);
-      padding: 20px; margin-bottom: 16px;
+      background: var(--bg-glass); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 20px; margin-bottom: 20px;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
-    .installed-panel h3 { font-size: 14px; margin-bottom: 12px; color: var(--green); }
+    .installed-panel-header {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+      font-size: 13px; font-weight: 600; color: var(--green);
+    }
     .installed-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .installed-tag {
-      font-size: 11px; padding: 4px 10px; background: rgba(74, 222, 128, 0.1);
-      border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 6px; color: var(--green);
+      font-size: 11px; padding: 5px 12px;
+      background: var(--green-soft); border: 1px solid rgba(52,211,153,0.15);
+      border-radius: var(--radius-full); color: var(--green); font-weight: 500;
+      transition: var(--transition);
     }
+    .installed-tag:hover { background: rgba(52,211,153,0.2); transform: translateY(-1px); }
 
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 24px; right: 24px; padding: 12px 20px;
-      border-radius: var(--radius); font-size: 13px; font-weight: 500;
-      z-index: 1000; opacity: 0; transform: translateY(10px);
-      transition: all 0.3s; pointer-events: none;
+    /* Skills Grid */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    .toast.success { background: var(--green); color: #000; }
-    .toast.error { background: var(--red); color: #fff; }
+    .skill-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 20px;
+      cursor: default; transition: var(--transition);
+      display: flex; flex-direction: column; gap: 10px;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); position: relative; overflow: hidden;
+    }
+    .skill-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: transparent; transition: var(--transition);
+    }
+    .skill-card:hover {
+      border-color: var(--border-active);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md), 0 0 30px rgba(108,92,231,0.08);
+    }
+    .skill-card:hover::before { background: var(--accent-gradient); }
+    .skill-card.installed { border-color: rgba(52,211,153,0.2); }
+    .skill-card.installed::before { background: linear-gradient(90deg, var(--green), transparent); }
 
-    /* Empty state */
+    .skill-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .skill-icon {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+      background: var(--bg-glass);
+    }
+    .skill-card.installed .skill-icon { background: var(--green-soft); }
+    .skill-meta { flex: 1; min-width: 0; }
+    .skill-name {
+      font-size: 14px; font-weight: 600; color: var(--text-primary);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .skill-name code {
+      font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px;
+      background: none; padding: 0;
+    }
+    .skill-badges { display: flex; gap: 5px; margin-top: 4px; }
+    .badge {
+      font-size: 10px; padding: 2px 8px; border-radius: var(--radius-full);
+      font-weight: 600; letter-spacing: 0.3px;
+    }
+    .badge-installed { background: var(--green-soft); color: var(--green); }
+    .badge-category { background: rgba(108,92,231,0.12); color: var(--accent-2); }
+
+    .skill-desc {
+      font-size: 12px; color: var(--text-secondary); line-height: 1.6;
+      display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .skill-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .btn {
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px;
+      font-weight: 600; cursor: pointer; border: none; transition: var(--transition);
+      font-family: inherit; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-install {
+      background: var(--accent-gradient); color: #fff;
+      box-shadow: 0 2px 8px var(--accent-glow);
+    }
+    .btn-install:hover { transform: translateY(-1px); box-shadow: var(--shadow-glow); }
+    .btn-install:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-install.installing { background: linear-gradient(135deg, #f59e0b, #fbbf24); box-shadow: 0 2px 8px rgba(251,191,36,0.3); }
+    .btn-view {
+      background: var(--bg-glass); border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .btn-view:hover { border-color: var(--accent-1); color: var(--accent-2); }
+    .btn-done { background: var(--green-soft); color: var(--green); cursor: default; }
+
+    /* Empty State */
     .empty-state {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 60px; color: var(--text-muted); gap: 8px;
+      padding: 80px 40px; color: var(--text-muted);
     }
-    .empty-state .emoji { font-size: 48px; }
-    .empty-state p { font-size: 14px; }
+    .empty-state .empty-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--bg-glass); display: flex; align-items: center; justify-content: center;
+      font-size: 36px; margin-bottom: 16px;
+    }
+    .empty-state h3 { font-size: 16px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+    .empty-state p { font-size: 13px; }
+
+    /* Toast */
+    .toast-container {
+      position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .toast {
+      padding: 12px 20px; border-radius: var(--radius-md);
+      font-size: 13px; font-weight: 500; backdrop-filter: blur(12px);
+      opacity: 0; transform: translateX(20px);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none; display: flex; align-items: center; gap: 8px;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast.show { opacity: 1; transform: translateX(0); }
+    .toast.success { background: rgba(52,211,153,0.9); color: #000; }
+    .toast.error { background: rgba(248,113,113,0.9); color: #fff; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+    /* Animations */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+    .animate-in { animation: fadeInUp 0.4s ease-out forwards; }
+    .skill-card { animation: fadeInUp 0.35s ease-out backwards; }
   </style>
 </head>
 <body>
 
-  <div class="header">
-    <div class="header-left">
-      <h1>OpenClaw Skills Manager</h1>
-      <span class="version" id="versionBadge">loading...</span>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">🦞</div>
+      <div class="sidebar-brand-text">
+        <h1>OpenClaw Skills</h1>
+        <span class="version-tag" id="versionBadge">loading...</span>
+      </div>
     </div>
-    <div class="header-right">
-      <div class="gateway-info">
-        <div class="status-dot disconnected" id="statusDot"></div>
-        <span id="gatewayLabel">Gateway: connecting...</span>
+
+    <div class="sidebar-status" id="gatewayStatus">
+      <div class="pulse-dot offline" id="statusDot"></div>
+      <div class="sidebar-status-text">
+        <div id="gatewayLabel">Connecting...</div>
+        <div class="gw-label">Gateway Status</div>
       </div>
-      <span id="installedCount">0 installed</span>
     </div>
-  </div>
 
-  <div class="layout">
-    <div class="sidebar" id="sidebar"></div>
+    <div class="sidebar-nav" id="sidebar"></div>
 
-    <div class="main">
-      <div class="toolbar">
-        <input class="search-box" id="searchBox" type="text" placeholder="Search 1715+ skills...">
-        <button class="filter-btn" id="filterInstalled">Installed Only</button>
-        <button class="filter-btn" id="filterAll">All Skills</button>
-      </div>
-      <div class="stats-bar" id="statsBar">
-        <div class="stat">Total: <span class="num" id="statTotal">0</span></div>
-        <div class="stat">Showing: <span class="num" id="statShowing">0</span></div>
-        <div class="stat">Installed: <span class="num" id="statInstalled">0</span></div>
-      </div>
-      <div class="skills-container" id="skillsContainer"></div>
+    <div class="sidebar-footer">
+      <span>Skills installed</span>
+      <span class="installed-badge" id="installedCount">0</span>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="searchBox" type="text" placeholder="Search 1715+ skills by name, description, or category...">
+      </div>
+      <div class="filter-pills">
+        <button class="filter-pill active" id="filterAll">All</button>
+        <button class="filter-pill" id="filterInstalled">Installed</button>
+      </div>
+    </div>
+    <div class="stats-strip" id="statsBar">
+      <div class="stat-item">Total <span class="stat-val" id="statTotal">0</span></div>
+      <div class="stat-item">Showing <span class="stat-val" id="statShowing">0</span></div>
+      <div class="stat-item">Installed <span class="stat-val" id="statInstalled">0</span></div>
+    </div>
+    <div class="content-area" id="skillsContainer"></div>
+  </div>
+
+  <div class="toast-container">
+    <div class="toast" id="toast"></div>
+  </div>
 
 <script>
 // Skills data - all 1715+ skills organized by category
@@ -307,6 +518,23 @@ const SKILLS_DATA = {
   ]
 };
 
+// Category icons and colors
+const CATEGORY_META = {
+  "Machine Learning / MLOps": { icon: "🤖", color: "#a78bfa" },
+  "Image Recognition / Computer Vision": { icon: "👁️", color: "#60a5fa" },
+  "Semantic / NLP / Embeddings": { icon: "🧠", color: "#f472b6" },
+  "Big Data / Analytics": { icon: "📊", color: "#fbbf24" },
+  "AI Agent / LLM Tools": { icon: "🤝", color: "#34d399" },
+  "Web & Frontend": { icon: "🌐", color: "#38bdf8" },
+  "DevOps & Cloud": { icon: "☁️", color: "#fb923c" },
+  "Search & Research": { icon: "🔬", color: "#a78bfa" },
+  "Browser & Automation": { icon: "🤖", color: "#60a5fa" },
+  "Speech & Transcription": { icon: "🎙️", color: "#f472b6" },
+  "Git & GitHub": { icon: "📦", color: "#34d399" },
+  "Communication": { icon: "💬", color: "#38bdf8" },
+  "Productivity & Tasks": { icon: "✅", color: "#fbbf24" }
+};
+
 let installedSkills = new Set();
 let activeCategory = null;
 let showInstalledOnly = false;
@@ -314,45 +542,67 @@ let searchQuery = '';
 
 // Initialize
 async function init() {
-  const version = await window.openclaw.getVersion();
-  document.getElementById('versionBadge').textContent = `v${version.version}`;
-
-  const result = await window.openclaw.getInstalledSkills();
-  if (result.success) {
-    result.skills.forEach(s => installedSkills.add(s));
-    document.getElementById('installedCount').textContent = `${installedSkills.size} installed`;
-    document.getElementById('statInstalled').textContent = installedSkills.size;
+  try {
+    const version = await window.openclaw.getVersion();
+    document.getElementById('versionBadge').textContent = `v${version.version}`;
+  } catch(e) {
+    document.getElementById('versionBadge').textContent = 'v2.0.0';
   }
+
+  try {
+    const result = await window.openclaw.getInstalledSkills();
+    if (result.success) {
+      result.skills.forEach(s => installedSkills.add(s));
+      updateInstalledCount();
+    }
+  } catch(e) {}
 
   renderSidebar();
   renderSkills();
 
-  window.openclaw.onGatewayStatus((data) => {
-    const dot = document.getElementById('statusDot');
-    const label = document.getElementById('gatewayLabel');
-    if (data.connected) {
-      dot.className = 'status-dot connected';
-      label.textContent = `Gateway: ${data.url}`;
-    } else {
-      dot.className = 'status-dot disconnected';
-      label.textContent = 'Gateway: disconnected';
-    }
-  });
+  try {
+    window.openclaw.onGatewayStatus((data) => {
+      const dot = document.getElementById('statusDot');
+      const label = document.getElementById('gatewayLabel');
+      if (data.connected) {
+        dot.className = 'pulse-dot online';
+        label.textContent = data.url || 'Connected';
+      } else {
+        dot.className = 'pulse-dot offline';
+        label.textContent = 'Disconnected';
+      }
+    });
+  } catch(e) {}
+}
+
+function updateInstalledCount() {
+  document.getElementById('installedCount').textContent = installedSkills.size;
+  document.getElementById('statInstalled').textContent = installedSkills.size;
 }
 
 function renderSidebar() {
-  const sidebar = document.getElementById('sidebar');
-  let html = '<div class="sidebar-section">Categories</div>';
+  const nav = document.getElementById('sidebar');
+  let html = '<div class="sidebar-section-label">Browse</div>';
+
+  // All Skills item
+  const allCount = getAllSkills().length;
   html += `<div class="sidebar-item ${!activeCategory ? 'active' : ''}" onclick="setCategory(null)">
-    <span>All Skills</span><span class="count">${getAllSkills().length}</span>
+    <div class="sidebar-icon">✨</div>
+    <span>All Skills</span>
+    <span class="item-count">${allCount}</span>
   </div>`;
+
+  html += '<div class="sidebar-section-label">Categories</div>';
   for (const [cat, skills] of Object.entries(SKILLS_DATA)) {
+    const meta = CATEGORY_META[cat] || { icon: "📁", color: "#8b8b9e" };
     const isActive = activeCategory === cat;
     html += `<div class="sidebar-item ${isActive ? 'active' : ''}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">
-      <span>${cat}</span><span class="count">${skills.length}</span>
+      <div class="sidebar-icon">${meta.icon}</div>
+      <span>${cat}</span>
+      <span class="item-count">${skills.length}</span>
     </div>`;
   }
-  sidebar.innerHTML = html;
+  nav.innerHTML = html;
 }
 
 function getAllSkills() {
@@ -370,10 +620,14 @@ function getAllSkills() {
 }
 
 function getFilteredSkills() {
-  let skills = activeCategory ? SKILLS_DATA[activeCategory].map(s => ({ ...s, category: activeCategory })) : getAllSkills();
+  let skills = activeCategory
+    ? SKILLS_DATA[activeCategory].map(s => ({ ...s, category: activeCategory }))
+    : getAllSkills();
   if (searchQuery) {
     const q = searchQuery.toLowerCase();
-    skills = skills.filter(s => s.slug.includes(q) || s.desc.toLowerCase().includes(q) || s.category.toLowerCase().includes(q));
+    skills = skills.filter(s =>
+      s.slug.includes(q) || s.desc.toLowerCase().includes(q) || s.category.toLowerCase().includes(q)
+    );
   }
   if (showInstalledOnly) {
     skills = skills.filter(s => installedSkills.has(s.slug));
@@ -381,47 +635,80 @@ function getFilteredSkills() {
   return skills;
 }
 
+function getCategoryIcon(cat) {
+  return (CATEGORY_META[cat] || { icon: "📁" }).icon;
+}
+
 function renderSkills() {
   const container = document.getElementById('skillsContainer');
   const skills = getFilteredSkills();
+  const allCount = getAllSkills().length;
 
-  document.getElementById('statTotal').textContent = getAllSkills().length;
+  document.getElementById('statTotal').textContent = allCount;
   document.getElementById('statShowing').textContent = skills.length;
 
   if (skills.length === 0) {
-    container.innerHTML = `<div class="empty-state"><div class="emoji">🔍</div><p>No skills found matching your criteria</p></div>`;
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <h3>No skills found</h3>
+        <p>Try adjusting your search or filter criteria</p>
+      </div>`;
     return;
   }
 
-  // Show installed panel if on All view
   let html = '';
+
+  // Hero card on All view
+  if (!activeCategory && !searchQuery && !showInstalledOnly) {
+    html += `
+      <div class="hero-card animate-in">
+        <h2>Welcome to OpenClaw Skills</h2>
+        <p>Browse, search, and install from the curated collection of community-built AI skills.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">${allCount}</div><div class="label">Total Skills</div></div>
+          <div class="hero-stat"><div class="num">${installedSkills.size}</div><div class="label">Installed</div></div>
+          <div class="hero-stat"><div class="num">${Object.keys(SKILLS_DATA).length}</div><div class="label">Categories</div></div>
+        </div>
+      </div>`;
+  }
+
+  // Installed tags panel
   if (!activeCategory && !searchQuery && !showInstalledOnly && installedSkills.size > 0) {
-    html += `<div class="installed-panel"><h3>Installed Skills (${installedSkills.size})</h3><div class="installed-tags">`;
+    html += `<div class="installed-panel animate-in">
+      <div class="installed-panel-header">✅ Installed Skills (${installedSkills.size})</div>
+      <div class="installed-tags">`;
     installedSkills.forEach(s => { html += `<span class="installed-tag">${s}</span>`; });
     html += '</div></div>';
   }
 
+  // Skills grid with staggered animation
   html += '<div class="skills-grid">';
-  for (const skill of skills) {
+  skills.forEach((skill, i) => {
     const isInstalled = installedSkills.has(skill.slug);
+    const catIcon = getCategoryIcon(skill.category);
+    const delay = Math.min(i * 0.04, 0.8);
     html += `
-      <div class="skill-card ${isInstalled ? 'installed' : ''}">
-        <div class="skill-card-header">
-          <span class="skill-name">${skill.slug}</span>
-          <div style="display:flex;gap:4px;">
-            ${isInstalled ? '<span class="skill-badge installed-badge">INSTALLED</span>' : ''}
-            <span class="skill-badge category-badge">${skill.category}</span>
+      <div class="skill-card ${isInstalled ? 'installed' : ''}" style="animation-delay: ${delay}s">
+        <div class="skill-card-top">
+          <div class="skill-icon">${isInstalled ? '✅' : catIcon}</div>
+          <div class="skill-meta">
+            <div class="skill-name"><code>${skill.slug}</code></div>
+            <div class="skill-badges">
+              ${isInstalled ? '<span class="badge badge-installed">INSTALLED</span>' : ''}
+              <span class="badge badge-category">${skill.category}</span>
+            </div>
           </div>
         </div>
         <div class="skill-desc">${skill.desc}</div>
         <div class="skill-actions">
           ${isInstalled
-            ? '<button class="btn btn-installed">Installed</button>'
-            : `<button class="btn btn-install" id="btn-${skill.slug}" onclick="installSkill('${skill.slug}')">Install</button>`}
-          <button class="btn btn-view" onclick="viewSkill('${skill.slug}')">View on GitHub</button>
+            ? '<button class="btn btn-done">✓ Installed</button>'
+            : `<button class="btn btn-install" id="btn-${skill.slug}" onclick="installSkill('${skill.slug}')">⬇ Install</button>`}
+          <button class="btn btn-view" onclick="viewSkill('${skill.slug}')">View →</button>
         </div>
       </div>`;
-  }
+  });
   html += '</div>';
   container.innerHTML = html;
 }
@@ -430,34 +717,44 @@ function setCategory(cat) {
   activeCategory = cat;
   renderSidebar();
   renderSkills();
+  // Scroll content to top
+  document.getElementById('skillsContainer').scrollTop = 0;
 }
 
 async function installSkill(slug) {
   const btn = document.getElementById(`btn-${slug}`);
-  if (btn) { btn.textContent = 'Installing...'; btn.classList.add('installing'); btn.disabled = true; }
+  if (btn) { btn.innerHTML = '⏳ Installing...'; btn.classList.add('installing'); btn.disabled = true; }
 
-  const result = await window.openclaw.installSkill(slug);
-  if (result.success) {
-    installedSkills.add(slug);
-    document.getElementById('installedCount').textContent = `${installedSkills.size} installed`;
-    document.getElementById('statInstalled').textContent = installedSkills.size;
-    showToast(`${slug} installed successfully!`, 'success');
-    renderSkills();
-  } else {
-    showToast(`Failed to install ${slug}: ${result.message}`, 'error');
-    if (btn) { btn.textContent = 'Install'; btn.classList.remove('installing'); btn.disabled = false; }
+  try {
+    const result = await window.openclaw.installSkill(slug);
+    if (result.success) {
+      installedSkills.add(slug);
+      updateInstalledCount();
+      showToast(`✅ ${slug} installed successfully!`, 'success');
+      renderSkills();
+    } else {
+      showToast(`❌ Failed: ${result.message}`, 'error');
+      if (btn) { btn.innerHTML = '⬇ Install'; btn.classList.remove('installing'); btn.disabled = false; }
+    }
+  } catch(e) {
+    showToast(`❌ Error installing ${slug}`, 'error');
+    if (btn) { btn.innerHTML = '⬇ Install'; btn.classList.remove('installing'); btn.disabled = false; }
   }
 }
 
 function viewSkill(slug) {
-  require('electron').shell.openExternal(`https://github.com/openclaw/skills/tree/main/skills/?/${slug}/SKILL.md`);
+  try {
+    require('electron').shell.openExternal(`https://github.com/openclaw/skills/tree/main/skills/?/${slug}/SKILL.md`);
+  } catch(e) {
+    window.open(`https://github.com/openclaw/skills/tree/main/skills/?/${slug}/SKILL.md`, '_blank');
+  }
 }
 
 function showToast(msg, type) {
   const toast = document.getElementById('toast');
-  toast.textContent = msg;
+  toast.innerHTML = msg;
   toast.className = `toast ${type} show`;
-  setTimeout(() => { toast.className = 'toast'; }, 3000);
+  setTimeout(() => { toast.className = 'toast'; }, 3500);
 }
 
 // Event Listeners
@@ -467,17 +764,25 @@ document.getElementById('searchBox').addEventListener('input', (e) => {
 });
 
 document.getElementById('filterInstalled').addEventListener('click', () => {
-  showInstalledOnly = !showInstalledOnly;
-  document.getElementById('filterInstalled').classList.toggle('active', showInstalledOnly);
-  document.getElementById('filterAll').classList.toggle('active', !showInstalledOnly);
+  showInstalledOnly = true;
+  document.getElementById('filterInstalled').classList.add('active');
+  document.getElementById('filterAll').classList.remove('active');
   renderSkills();
 });
 
 document.getElementById('filterAll').addEventListener('click', () => {
   showInstalledOnly = false;
-  document.getElementById('filterInstalled').classList.remove('active');
   document.getElementById('filterAll').classList.add('active');
+  document.getElementById('filterInstalled').classList.remove('active');
   renderSkills();
+});
+
+// Keyboard shortcut: Ctrl/Cmd+K to focus search
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('searchBox').focus();
+  }
 });
 
 init();

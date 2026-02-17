@@ -1,43 +1,63 @@
 <div align="center">
 
-<a href="https://github.com/VoltAgent/voltagent">
-<img width="1500" height="500" alt="social" src="https://github.com/user-attachments/assets/a6f310af-8fed-4766-9649-b190575b399d" />
-</a>
+<!-- Language Switch -->
+<a href="#-about">English</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="./README_CN.md">中文文档</a>
 
 <br/>
 <br/>
 
-<div align="center">
-    <strong>Discover 1715+ community-built OpenClaw skills, organized by category.
-    </strong>
-    <br />
-    <br />
+<h1>🦞 Awesome OpenClaw Skills</h1>
+
+<p>
+<strong>Curated 1715+ community-built AI skills for OpenClaw, organized by category.</strong><br/>
+<sub>Includes Desktop Skills Manager for one-click installation &amp; local Gateway connection.</sub>
+</p>
+
+<br/>
+
+<!-- Badges Row 1 -->
+<a href="https://awesome.re"><img src="https://awesome.re/badge-flat2.svg" alt="Awesome"/></a>
+<img src="https://img.shields.io/badge/Skills-1715+-38bdf8?style=flat-square" alt="Skills"/>
+<a href="https://github.com/sjkncs/awesome-openclaw-skills/releases"><img src="https://img.shields.io/github/v/release/sjkncs/awesome-openclaw-skills?style=flat-square&color=4ade80&label=Release" alt="Release"/></a>
+<img src="https://img.shields.io/github/last-commit/sjkncs/awesome-openclaw-skills?style=flat-square&label=Updated" alt="Updated"/>
+<a href="./LICENSE"><img src="https://img.shields.io/github/license/sjkncs/awesome-openclaw-skills?style=flat-square&color=a78bfa" alt="License"/></a>
+
+<!-- Badges Row 2 -->
+<br/>
+<a href="https://github.com/sjkncs/awesome-openclaw-skills/stargazers"><img src="https://img.shields.io/github/stars/sjkncs/awesome-openclaw-skills?style=social" alt="Stars"/></a>&nbsp;
+<a href="https://github.com/sjkncs/awesome-openclaw-skills/network/members"><img src="https://img.shields.io/github/forks/sjkncs/awesome-openclaw-skills?style=social" alt="Forks"/></a>
+
+<br/>
+<br/>
+
+<!-- Download Buttons -->
+<a href="https://github.com/sjkncs/awesome-openclaw-skills/releases/latest"><img src="https://img.shields.io/badge/⬇_Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows"/></a>&nbsp;
+<a href="https://github.com/sjkncs/awesome-openclaw-skills/releases/latest"><img src="https://img.shields.io/badge/⬇_macOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS"/></a>&nbsp;
+<a href="https://github.com/sjkncs/awesome-openclaw-skills/releases/latest"><img src="https://img.shields.io/badge/⬇_Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux"/></a>
+
 </div>
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-<a href="https://github.com/VoltAgent/voltagent">
-  <img alt="VoltAgent" src="https://cdn.voltagent.dev/website/logo/logo-2-svg.svg" height="20" />
-</a> 
+---
 
-![Skills Count](https://img.shields.io/badge/skills-1715+-blue?style=flat-square)
-![Last Update](https://img.shields.io/github/last-commit/VoltAgent/awesome-clawdbot-skills?label=Last%20update&style=flat-square)
-[![Discord](https://img.shields.io/discord/1361559153780195478.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://s.voltagent.dev/discord)
-[![GitHub forks](https://img.shields.io/github/forks/VoltAgent/awesome-clawdbot-skills?style=social)](https://github.com/VoltAgent/awesome-claude-skills/network/members)
-</div>
+## 📌 About
 
-# Awesome OpenClaw Skills
+[OpenClaw](https://www.clawhub.com/) is a locally-running AI assistant that operates directly on your machine. **Skills** extend its capabilities — interact with external services, automate workflows, and perform specialized tasks.
 
-OpenClaw (previously known as Moltbot, originally Clawdbot... identity crisis included, no extra charge) is a locally-running AI assistant that operates directly on your machine. Skills extend its capabilities, allowing it to interact with external services, automate workflows, and perform specialized tasks. This collection helps you discover and install the right skills for your needs.
+> Skills follow the **Agent Skill convention** by Anthropic — an open standard for AI coding assistants.
 
-Skills in this list are sourced from [ClawHub](https://www.clawhub.com/) (OpenClaw's public skills registry) and categorized for easier discovery.
+### ✨ Highlights
 
-These skills follow the Agent Skill convention develop by Anthropic, an open standard for AI coding assistants.
+<table>
+<tr><td>🎯</td><td><b>18 Curated AI/ML Skills</b> — Pre-selected for Machine Learning, Computer Vision, NLP, Big Data, and AI Agent workflows</td></tr>
+<tr><td>🖥️</td><td><b>Desktop Skills Manager</b> — Electron app with one-click install, Gateway connection, category browsing</td></tr>
+<tr><td>🔄</td><td><b>OpenClaw 2026.2.14</b> — Latest runtime with Feishu plugin fix and verified Gateway</td></tr>
+</table>
 
-## Installation
+---
+
+## 🚀 Installation
 
 ### ClawHub CLI
-
-> **Note:** As you probably know, they keep renaming things. This reflects the current official docs. We'll update this when they rename it again.
 
 ```bash
 npx clawhub@latest install <skill-slug>
@@ -45,70 +65,119 @@ npx clawhub@latest install <skill-slug>
 
 ### Manual Installation
 
-Copy the skill folder to one of these locations:
-
-| Location | Path |
-|----------|------|
-| Global | `~/.openclaw/skills/` |
-| Workspace | `<project>/skills/` |
-
-Priority: Workspace > Local > Bundled
+| Location | Path | Priority |
+|----------|------|----------|
+| **Workspace** | `<project>/skills/` | Highest |
+| **Global** | `~/.openclaw/skills/` | Medium |
+| **Bundled** | _(built-in)_ | Lowest |
 
 ### Alternative
 
-You can also paste the skill's GitHub repository link directly into your assistant's chat and ask it to use it. The assistant will handle the setup automatically in the background.
+> Paste a skill's GitHub repo link directly into OpenClaw's chat — the assistant handles setup automatically.
 
+---
 
-## Why This List Exists?
+## 🖥️ Desktop Skills Manager
 
-[OpenClaw](https://www.clawhub.com/)'s public registry already hosts **3,000+ community-built skills** as of February 2, 2026. All skills in this list are sourced directly from that registry, so this is a curated and categorized subset for easier discovery.
+<table>
+<tr>
+<td width="50%">
 
-From the full registry, **1,705+ skills** were selected by excluding crypto/blockchain/DeFi, spam or bulk-generated content, duplicates, and non-English descriptions. We also tried to filter out risky or harmful skills (abuse, bypass, fraud-related), though we can't guarantee we caught everything.
+**Features**
 
-Inclusion in this list does **not** guarantee a skill is safe or trustworthy. We recommend reviewing a skill's before installing and using tools like Claude Code or Codex to inspect it for potentially harmful behavior.
+- Browse 1715+ skills by category
+- One-click install via ClawHub CLI
+- Real-time Gateway connection (`ws://127.0.0.1:18789`)
+- Installed skills status tracking
+- Search & filter across all categories
+- Cross-platform: Windows, macOS, Linux
 
-If you think a skill was incorrectly excluded or miscategorized, feel free to open an issue or PR. We may have made mistakes.
+</td>
+<td width="50%">
 
+**Quick Start**
 
-## Table of Contents
+```bash
+cd openclaw-skills-desktop
+npm install
+npm start
+```
 
-- [Web & Frontend Development](#web--frontend-development) (46)
-- [Coding Agents & IDEs](#coding-agents--ides) (55)
-- [Git & GitHub](#git--github) (34)
-- [Moltbook](#moltbook) (27)
-- [DevOps & Cloud](#devops--cloud) (144)
-- [Browser & Automation](#browser--automation) (69)
-- [Image & Video Generation](#image--video-generation) (41)
-- [Apple Apps & Services](#apple-apps--services) (32)
-- [Search & Research](#search--research) (148)
-- [Clawdbot Tools](#clawdbot-tools) (107)
-- [CLI Utilities](#cli-utilities) (88)
-- [Marketing & Sales](#marketing--sales) (94)
-- [Productivity & Tasks](#productivity--tasks) (93)
-- [AI & LLMs](#ai--llms) (159)
-- [Data & Analytics](#data--analytics) (18)
-- [Finance](#finance) (22)
-- [Media & Streaming](#media--streaming) (42)
-- [Notes & PKM](#notes--pkm) (61)
-- [iOS & macOS Development](#ios--macos-development) (14)
-- [Transportation](#transportation) (56)
-- [Personal Development](#personal-development) (38)
-- [Health & Fitness](#health--fitness) (35)
-- [Communication](#communication) (58)
-- [Speech & Transcription](#speech--transcription) (44)
-- [Smart Home & IoT](#smart-home--iot) (50)
-- [Shopping & E-commerce](#shopping--e-commerce) (33)
-- [Calendar & Scheduling](#calendar--scheduling) (28)
-- [PDF & Documents](#pdf--documents) (35)
-- [Self-Hosted & Automation](#self-hosted--automation) (16)
-- [Security & Passwords](#security--passwords) (21)
-- [Gaming](#gaming) (7)
+**Build Executable**
 
-<br/>
+```bash
+npm run build:win    # Windows .exe
+npm run build:mac    # macOS .dmg
+npm run build:linux  # Linux AppImage
+```
 
-<a href="https://github.com/VoltAgent/voltagent">
-<img width="1390" height="296" alt="social" src="https://github.com/user-attachments/assets/4c40affa-8e20-443a-9ec5-1abb6679b170" />
-</a>
+</td>
+</tr>
+</table>
+
+---
+
+## 📂 Project Structure
+
+```
+awesome-openclaw-skills/
+├── README.md                      # English documentation
+├── README_CN.md                   # 中文文档
+├── CONTRIBUTING.md                # Contribution guidelines
+├── LICENSE                        # MIT License
+└── openclaw-skills-desktop/       # Desktop application
+    ├── package.json               # Dependencies & build config
+    ├── main.js                    # Electron main process
+    ├── preload.js                 # Context bridge (IPC)
+    ├── index.html                 # UI with dark theme
+    └── .gitignore
+```
+
+---
+
+## 🗂️ Why This List Exists
+
+[OpenClaw](https://www.clawhub.com/)'s registry hosts **3,000+ community-built skills**. From that, **1,715+** were curated by excluding crypto/DeFi, spam, duplicates, non-English content, and risky skills.
+
+> ⚠️ Inclusion does **not** guarantee safety. Review skill source code before installing. Feel free to [open an issue](https://github.com/sjkncs/awesome-openclaw-skills/issues) for corrections.
+
+---
+
+## 📋 Table of Contents
+
+| # | Category | Count |
+|---|----------|-------|
+| 1 | [Web & Frontend Development](#web--frontend-development) | 46 |
+| 2 | [Coding Agents & IDEs](#coding-agents--ides) | 55 |
+| 3 | [Git & GitHub](#git--github) | 34 |
+| 4 | [Moltbook](#moltbook) | 27 |
+| 5 | [DevOps & Cloud](#devops--cloud) | 144 |
+| 6 | [Browser & Automation](#browser--automation) | 69 |
+| 7 | [Image & Video Generation](#image--video-generation) | 41 |
+| 8 | [Apple Apps & Services](#apple-apps--services) | 32 |
+| 9 | [Search & Research](#search--research) | 148 |
+| 10 | [Clawdbot Tools](#clawdbot-tools) | 107 |
+| 11 | [CLI Utilities](#cli-utilities) | 88 |
+| 12 | [Marketing & Sales](#marketing--sales) | 94 |
+| 13 | [Productivity & Tasks](#productivity--tasks) | 93 |
+| 14 | [AI & LLMs](#ai--llms) | 159 |
+| 15 | [Data & Analytics](#data--analytics) | 18 |
+| 16 | [Finance](#finance) | 22 |
+| 17 | [Media & Streaming](#media--streaming) | 42 |
+| 18 | [Notes & PKM](#notes--pkm) | 61 |
+| 19 | [iOS & macOS Development](#ios--macos-development) | 14 |
+| 20 | [Transportation](#transportation) | 56 |
+| 21 | [Personal Development](#personal-development) | 38 |
+| 22 | [Health & Fitness](#health--fitness) | 35 |
+| 23 | [Communication](#communication) | 58 |
+| 24 | [Speech & Transcription](#speech--transcription) | 44 |
+| 25 | [Smart Home & IoT](#smart-home--iot) | 50 |
+| 26 | [Shopping & E-commerce](#shopping--e-commerce) | 33 |
+| 27 | [Calendar & Scheduling](#calendar--scheduling) | 28 |
+| 28 | [PDF & Documents](#pdf--documents) | 35 |
+| 29 | [Self-Hosted & Automation](#self-hosted--automation) | 16 |
+| 30 | [Security & Passwords](#security--passwords) | 21 |
+| 31 | [Gaming](#gaming) | 7 |
 
 <br/>
 
@@ -1974,108 +2043,154 @@ If you think a skill was incorrectly excluded or miscategorized, feel free to op
 
 ---
 
-## 🔧 Fork Changelog (sjkncs Edition)
+## 🎯 Curated Skills — sjkncs Edition
 
-This fork is maintained by [@sjkncs](https://github.com/sjkncs) with the following modifications based on the original [VoltAgent/awesome-openclaw-skills](https://github.com/VoltAgent/awesome-openclaw-skills).
+**18 production-ready skills** pre-selected for AI/ML, Data Science, and Computer Vision workflows:
 
-### v1.0.0 — 2026-02-16
+<table>
+<tr><th align="left">Domain</th><th align="left">Skills</th><th align="left">Description</th></tr>
+<tr>
+<td>🤖 <b>ML / MLOps</b></td>
+<td><code>senior-ml-engineer</code> · <code>peft</code> · <code>wandb-monitor</code> · <code>decision-trees</code> · <code>nodetool</code></td>
+<td>ML pipelines, LoRA fine-tuning, W&amp;B monitoring, decision analysis, visual workflow</td>
+</tr>
+<tr>
+<td>👁️ <b>Computer Vision</b></td>
+<td><code>vision-sandbox</code> · <code>deepread-ocr</code></td>
+<td>Gemini vision sandbox, AI-native OCR</td>
+</tr>
+<tr>
+<td>🧠 <b>NLP / Embeddings</b></td>
+<td><code>engram</code> · <code>local-rag-search</code> · <code>chromadb-memory</code> · <code>memory-baidu-embedding-db</code> · <code>lightrag</code> · <code>causal-inference</code></td>
+<td>Semantic search, RAG, ChromaDB, Baidu vectors, LightRAG, causal reasoning</td>
+</tr>
+<tr>
+<td>📊 <b>Data Analytics</b></td>
+<td><code>supabase</code></td>
+<td>Database ops with vector search</td>
+</tr>
+<tr>
+<td>🤝 <b>AI Agent / LLM</b></td>
+<td><code>gemini</code> · <code>gemini-deep-research</code> · <code>perplexity</code> · <code>agent-orchestration</code></td>
+<td>Gemini CLI, deep research, AI search, multi-agent orchestration</td>
+</tr>
+</table>
 
-#### Curated Skills Installation (18 skills)
+> All skills auto-installed to `~/.openclaw/workspace/skills/` and loaded by Gateway on startup.
 
-We curated and pre-installed **18 production-ready skills** from the 1715+ list, organized into 5 domains for **AI/ML, Data Science, and Computer Vision** workflows:
+<details>
+<summary><b>⚠️ Skills Not Found in Registry</b></summary>
+<br/>
 
-| Domain | Skills Installed | Details |
-|--------|-----------------|---------|
-| **Machine Learning / MLOps** | `senior-ml-engineer`, `peft`, `wandb-monitor`, `decision-trees`, `nodetool` | ML engineering pipelines, LoRA/QLoRA fine-tuning, W&B monitoring, decision tree analysis, visual AI workflow builder |
-| **Image Recognition / Computer Vision** | `vision-sandbox`, `deepread-ocr` | Gemini native vision sandbox, AI-native OCR document recognition |
-| **Semantic / NLP / Embeddings** | `engram`, `local-rag-search`, `chromadb-memory`, `memory-baidu-embedding-db`, `lightrag`, `causal-inference` | Pinecone + Gemini semantic search, RAG with similarity ranking, ChromaDB + Ollama embeddings, Baidu vector storage, LightRAG knowledge bases, causal reasoning |
-| **Big Data / Analytics** | `supabase` | Database operations with vector search support |
-| **AI Agent / LLM Tools** | `gemini`, `gemini-deep-research`, `perplexity`, `agent-orchestration` | Gemini CLI, deep research agent, AI-powered web search, multi-agent orchestration |
+| Skill | Domain | Status |
+|-------|--------|--------|
+| `vision-analyze` | Computer Vision | Not found |
+| `sticker-analyzer` | Computer Vision | Not found |
+| `better-memory` | NLP / Embeddings | Not found |
+| `duckdb-en` | Data Analytics | Not found |
+| `osint-graph-analyzer` | Data Analytics | Not found |
+| `llm-council` | AI Agent | Not found |
 
-> All skills are installed to `~/.openclaw/workspace/skills/` and auto-loaded by OpenClaw Gateway.
+> These slugs may have been renamed or removed from ClawHub registry.
 
-#### OpenClaw Runtime Updates
+</details>
 
-- **Upgraded OpenClaw** from `2026.2.9` → `2026.2.14`
-- **Fixed Feishu plugin configuration** — Removed invalid `feishu-openclaw` plugin entry (not in registry), enabled the built-in `feishu` plugin for Feishu/Lark integration
-- **Gateway verified** — OpenClaw Gateway running on `ws://127.0.0.1:18789` with Feishu WebSocket long-connection, agent model `ollama/glm-ocr:latest`
+---
 
-#### Desktop Skills Manager
+## 📝 Changelog
 
-A standalone **Electron desktop application** (`openclaw-skills-desktop/`) is included for browsing, searching, and installing skills with one click — directly connected to your local OpenClaw instance.
+<details open>
+<summary><b>v1.0.0 — 2026-02-16</b></summary>
+<br/>
 
-Features:
-- Browse all 1715+ skills by category
-- One-click install via ClawHub CLI
-- Real-time connection to local OpenClaw Gateway (`ws://127.0.0.1:18789`)
-- View installed skills status
-- Search and filter across all categories
-- Cross-platform: Windows, macOS, Linux
+- ✅ Curated & installed **18 AI/ML skills** across 5 domains
+- ✅ Built **Desktop Skills Manager** (Electron) with one-click install & Gateway connection
+- ✅ Upgraded OpenClaw `2026.2.9` → `2026.2.14`
+- ✅ Fixed Feishu plugin config — removed invalid `feishu-openclaw`, enabled built-in `feishu`
+- ✅ Verified Gateway on `ws://127.0.0.1:18789` with Feishu WebSocket long-connection
+- ✅ Published to GitHub with Release v1.0.0
 
-```bash
-# Run the desktop app
-cd openclaw-skills-desktop
-npm install
-npm start
-```
-
-### Skills Not Found in Registry
-
-The following skills were listed in the curated collection but could not be found in the ClawHub registry (possibly renamed, removed, or using different slugs):
-
-| Skill | Domain |
-|-------|--------|
-| `vision-analyze` | Image Recognition |
-| `sticker-analyzer` | Image Recognition |
-| `better-memory` | NLP / Embeddings |
-| `duckdb-en` | Data Analytics |
-| `osint-graph-analyzer` | Data Analytics |
-| `llm-council` | AI Agent |
+</details>
 
 ---
 
 ## 🙏 Acknowledgments
 
-This project would not be possible without the contributions of many individuals and organizations:
+<table>
+<tr>
+<td align="center" width="50%">
+<a href="https://github.com/VoltAgent"><img src="https://img.shields.io/badge/VoltAgent-Original_List-38bdf8?style=for-the-badge&logo=github" alt="VoltAgent"/></a>
+<br/><br/>
+Created and maintains the original<br/><a href="https://github.com/VoltAgent/awesome-openclaw-skills">awesome-openclaw-skills</a> curated list
+</td>
+<td align="center" width="50%">
+<a href="https://www.clawhub.com/"><img src="https://img.shields.io/badge/OpenClaw-Skills_Platform-4ade80?style=for-the-badge" alt="OpenClaw"/></a>
+<br/><br/>
+Builds OpenClaw platform &amp; ClawHub<br/>registry hosting 3,000+ skills
+</td>
+</tr>
+<tr>
+<td align="center">
+<a href="https://www.anthropic.com/"><img src="https://img.shields.io/badge/Anthropic-Agent_Skill_Standard-a78bfa?style=for-the-badge" alt="Anthropic"/></a>
+<br/><br/>
+Developed the Agent Skill convention,<br/>the open standard for AI assistants
+</td>
+<td align="center">
+<img src="https://img.shields.io/badge/Community-1715+_Skills-fb923c?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="Community"/>
+<br/><br/>
+Hundreds of developers who built<br/>and maintain the skills ecosystem
+</td>
+</tr>
+</table>
 
-- **[VoltAgent](https://github.com/VoltAgent)** — For creating and maintaining the original [awesome-openclaw-skills](https://github.com/VoltAgent/awesome-openclaw-skills) curated list, which serves as the foundation of this fork.
-- **[OpenClaw](https://www.clawhub.com/)** — For building the OpenClaw platform and the ClawHub public skills registry that hosts 3,000+ community-built skills.
-- **[Anthropic](https://www.anthropic.com/)** — For developing the Agent Skill convention, the open standard that makes all these skills interoperable across AI coding assistants.
-- **All Skill Authors** — The 1715+ skills in this list are created and maintained by hundreds of individual developers and teams. Their open-source contributions power the OpenClaw ecosystem.
-- **Community Contributors** — Everyone who has reported issues, submitted PRs, or helped categorize and review skills in this collection.
+<details>
+<summary><b>Curated Skill Authors</b></summary>
+<br/>
 
-Special thanks to the developers of the key skills we curated:
-- [@alirezarezvani](https://github.com/openclaw/skills/tree/main/skills/alirezarezvani) — `senior-ml-engineer`
-- [@desperado991128](https://github.com/openclaw/skills/tree/main/skills/desperado991128) — `peft`
-- [@chrisvoncsefalvay](https://github.com/openclaw/skills/tree/main/skills/chrisvoncsefalvay) — `wandb-monitor`
-- [@georgi](https://github.com/openclaw/skills/tree/main/skills/georgi) — `nodetool`
-- [@johanesalxd](https://github.com/openclaw/skills/tree/main/skills/johanesalxd) — `vision-sandbox`
-- [@uday390](https://github.com/openclaw/skills/tree/main/skills/uday390) — `deepread-ocr`
-- [@anwitch](https://github.com/openclaw/skills/tree/main/skills/anwitch) — `engram`
-- [@nkapila6](https://github.com/openclaw/skills/tree/main/skills/nkapila6) — `local-rag-search`
-- [@msensintaffar](https://github.com/openclaw/skills/tree/main/skills/msensintaffar) — `chromadb-memory`
-- [@steipete](https://github.com/openclaw/skills/tree/main/skills/steipete) — `gemini`
-- [@arun-8687](https://github.com/openclaw/skills/tree/main/skills/arun-8687) — `gemini-deep-research`
-- [@zats](https://github.com/openclaw/skills/tree/main/skills/zats) — `perplexity`
-- [@halthelobster](https://github.com/openclaw/skills/tree/main/skills/halthelobster) — `agent-orchestration`
+| Skill | Author |
+|-------|--------|
+| `senior-ml-engineer` | @alirezarezvani |
+| `peft` | @desperado991128 |
+| `wandb-monitor` | @chrisvoncsefalvay |
+| `nodetool` | @georgi |
+| `vision-sandbox` | @johanesalxd |
+| `deepread-ocr` | @uday390 |
+| `engram` | @anwitch |
+| `local-rag-search` | @nkapila6 |
+| `chromadb-memory` | @msensintaffar |
+| `gemini` | @steipete |
+| `gemini-deep-research` | @arun-8687 |
+| `perplexity` | @zats |
+| `agent-orchestration` | @halthelobster |
+
+</details>
 
 ---
 
 ## 🤝 Contributing
 
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-- Submit new skills via PR
-- Improve existing definitions
-- Report broken or renamed skills
-- Suggest new curated skill bundles for specific domains
+- 🆕 Submit new skills via Pull Request
+- 🔧 Improve existing skill definitions
+- 🐛 Report broken or renamed skills
+- 📦 Suggest curated skill bundles for specific domains
 
-> **Note:** Please don't submit skills you created 3 hours ago. We're now focusing on community-adopted skills, especially those published by development teams and proven in real-world usage. Quality over quantity.
+> **Note:** Focus on community-adopted skills published by teams and proven in production. Quality over quantity.
 
-## License
+---
 
-MIT License - see [LICENSE](LICENSE)
+## 📄 License
 
-Skills in this list are sourced from the OpenClaw official skills repo and categorized for easier discovery. Skills listed here are created and maintained by their respective authors, not by us. We do not audit, endorse, or guarantee the security or correctness of listed projects. They are not security-audited and should be reviewed before production use.
+> **MIT License** — see [LICENSE](LICENSE)
+>
+> Skills listed here are created and maintained by their respective authors. We do not audit, endorse, or guarantee security or correctness. Review before production use.
+>
+> Found an issue? [Open an issue](https://github.com/sjkncs/awesome-openclaw-skills/issues) and we'll handle it promptly.
 
-If you find an issue with a listed skill or want your skill removed, please open an issue and we'll take care of it promptly.
+---
+
+<div align="center">
+<sub>Built with ❤️ by <a href="https://github.com/sjkncs">@sjkncs</a> · Forked from <a href="https://github.com/VoltAgent/awesome-openclaw-skills">VoltAgent</a></sub><br/>
+<sub>© 2026 · <a href="#">Back to Top ↑</a></sub>
+</div>
