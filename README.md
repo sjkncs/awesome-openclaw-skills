@@ -41,6 +41,8 @@
 
 ## 📌 About
 
+- [Clickyy](https://github.com/jayamitkatariya/clickyyy) - Shake your cursor to summon an AI agent that sees your screen and clicks, types, drags, and acts for you on macOS. Open-source, MIT.
+
 [OpenClaw](https://www.clawhub.com/) is a locally-running AI assistant that operates directly on your machine. **Skills** extend its capabilities — interact with external services, automate workflows, and perform specialized tasks.
 
 > Skills follow the **Agent Skill convention** by Anthropic — an open standard for AI coding assistants.
